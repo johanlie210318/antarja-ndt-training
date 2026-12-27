@@ -21,7 +21,7 @@
   --ok:#147A4F; --okbg:#E3F4EB; --bad:#C0262D; --badbg:#FDECEC;
   --mc:#007A33; --side:268px; --r:16px;
   --shadow:0 1px 2px rgba(6,58,28,.05),0 4px 14px rgba(6,58,28,.07);
-  --sb:#0B3B1E; --sbtext:#D3E9DA; --sbmuted:#97BBA3; --sbline:#1C5434;
+  --sb:#15934B; --sbtext:#D3E9DA; --sbmuted:#97BBA3; --sbline:#1C5434;
   color-scheme:light;
 }
 body.mini{--side:78px}
@@ -598,6 +598,17 @@ textarea.f:focus,input.f:focus{outline-color:#009A3D!important;background:#fff!i
 .sheet .plogo img{height:30px;width:auto;display:block}
 .sheet .task{border:1px solid #000;background:#F2F8F4;padding:8px 12px;margin:10px 0;font-family:Arial,sans-serif;font-size:12.5px}
 @media (max-width:900px){.road .cols,.presets{grid-template-columns:1fr}}
+
+/* ---------- fresher green (PIN screen and dashboard banner) ---------- */
+.gate{background:linear-gradient(135deg,#2DBA68 0%,#15934B 100%)}
+.hero{background:linear-gradient(135deg,#22AC5D 0%,#118743 75%)}
+.hero .hi-greet{color:#E2F8E9}
+.hero .hlesson .muted,.hring .rl span,.hring p{color:rgba(255,255,255,.85)!important}
+.hero .btn.pri{background:#fff;border-color:#fff;color:#0B6B33}
+.hero .btn.pri:hover{background:#EAF7EF;border-color:#EAF7EF}
+.hero .btn:not(.pri){border-color:rgba(255,255,255,.55)}
+.hero .btn:not(.pri):hover{border-color:#fff}
+.hero .hring .ring{--track:rgba(255,255,255,.25)}
 </style>
 </head>
 <body class="locked">
