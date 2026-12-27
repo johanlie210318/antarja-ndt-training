@@ -1156,6 +1156,7 @@ const MODULES = [
  {id:"l3rt", code:"RT3", name:"Level 3 radiographic testing", group:"Main method · Parts D and E", color:"#1B6B4A", desc:"Parts D and E and the ASNT RT method exam: attenuation and decay, unsharpness and distance rules, IQIs and digital image quality, exposure calculations, acceptance and safety."},
  {id:"l3mt", code:"MT3", name:"Level 3 magnetic particle testing", group:"Main method · Parts D and E", color:"#2D7D2F", desc:"Parts D and E and the ASNT MT method exam: hysteresis, field design for current flow, yokes, prods and coils, media and viewing, demagnetisation and acceptance."},
  {id:"l3pt", code:"PT3", name:"Level 3 penetrant testing", group:"Main method · Parts D and E", color:"#0D8A5A", desc:"Parts D and E and the ASNT PT method exam: capillarity, ISO and ASTM system classification, process limits and qualification, system checks and acceptance."},
+ {id:"l3vt", code:"VT3", name:"Level 3 visual testing", group:"Main method · Parts D and E", color:"#0E7A5A", desc:"Parts D and E and the ASNT VT method exam: vision and perception, lighting and photometry, magnifiers and remote VT, weld imperfections, ISO 17637 and ISO 5817, ASME V Article 9 and the referencing codes."},
  {id:"proc", code:"F", name:"Procedure writing", group:"Main method · Part F", color:"#0B4F2A", desc:"Part F: how to draft and review an NDT procedure, ASME essential variables, clear wording, common errors, and full PT and UT procedure exercises with model answers."}
 ];
 const LESSONS = {}, CARDS = {}, NEWQ = {};
@@ -2826,6 +2827,130 @@ Q("proc", [
 ]);
 
 /* =====================================================================
+   LEVEL 3 VISUAL TESTING
+   ===================================================================== */
+L("l3vt", [
+{t:"Level 3 VT: what the exams cover", m:6, b:`
+<p>Visual testing is the first method used on almost every job, and at Level 3 you are expected to <b>specify</b> it, not just do it. The method exams cover:</p>
+<ol>
+<li><b>Vision and perception:</b> how the eye works, acuity, colour vision, fatigue and the vision requirements for personnel.</li>
+<li><b>Lighting and photometry:</b> illuminance, luminance, contrast, glare, and how to measure and specify light.</li>
+<li><b>Optical aids and remote VT:</b> magnifiers, borescopes, fiberscopes, videoscopes, cameras and measurement.</li>
+<li><b>Materials and imperfections:</b> what welding, casting, forming and service damage look like on the surface.</li>
+<li><b>Codes:</b> ISO 17637, ISO 13018, ISO 5817 and ISO 6520-1 for ISO 9712 and PCN; ASME V Article 9, ASME VIII, B31.3 and AWS D1.1 for ASNT.</li>
+</ol>
+<p>The ASNT VT method exam takes about 2 hours. Expect calculations on magnification, illuminance and the inverse square law, and many questions on what the code actually allows.</p>`,
+k:["Level 3 specifies VT: vision, lighting, aids, imperfections, codes.","Expect calculations on magnification and illuminance.","ASNT VT method exam: about 2 hours."],
+c:["Which ISO standard covers visual testing of fusion-welded joints?","ISO 17637","ISO 17638","ISO 5817","ISO 17638 is MT; ISO 5817 gives quality levels."]},
+{t:"Vision, perception and personnel requirements", m:8, b:`
+<p>The eye focuses light on the <b>retina</b>. <b>Cones</b> in the central <b>fovea</b> give sharp colour vision in good light (photopic vision, most sensitive near 555 nm, yellow-green). <b>Rods</b> work in dim light (scotopic vision) without colour and with poor detail.</p>
+<ul>
+<li><b>Visual acuity:</b> a normal eye resolves about 1 minute of arc. Detail smaller than that needs magnification or a closer view.</li>
+<li><b>Near point:</b> the closest distance at which the eye can focus. It moves outward with age (presbyopia), which is why near vision must be tested regularly.</li>
+<li><b>Contrast</b> matters as much as size: a fine dark line on a light background is easier to see than the same line on a mottled surface.</li>
+<li><b>Fatigue and expectation bias</b> reduce detection. Breaks, good posture and a systematic scan pattern help.</li>
+</ul>
+<p><b>Vision requirements:</b> ISO 9712 asks for near vision of Jaeger number 1 or Times Roman N4.5 at not less than 30 cm, in at least one eye, with or without correction, checked every 12 months, plus colour vision adequate for the method. SNT-TC-1A recommends Jaeger J-1 at not less than 12 in, checked annually, with colour contrast differentiation as the written practice requires.</p>`,
+k:["Cones: detail and colour in good light; rods: dim light.","Normal acuity ≈ 1 minute of arc.","Near vision: Jaeger 1 at 30 cm (ISO), J-1 at 12 in (SNT-TC-1A), annually."],
+c:["The eye is most sensitive in daylight to light of about:","555 nm (yellow-green)","400 nm (violet)","700 nm (red)","Photopic sensitivity peaks near 555 nm."]},
+{t:"Lighting: measuring and specifying it", m:8, b:`
+<p><b>Illuminance</b> is the light falling on a surface, in lux (lx) or foot-candles (1 fc ≈ 10.76 lx). <b>Luminance</b> is the light leaving a surface towards the eye (cd/m²); it is what the eye actually sees. A dark, rough surface needs more illuminance for the same luminance.</p>
+<p>From a small source, illuminance follows the <b>inverse square law</b> and the <b>cosine law</b>:</p>
+<div class="eq">E = I cos θ / d²</div>
+<p>Doubling the distance from the lamp gives a quarter of the illuminance.</p>
+<table class="tbl"><tr><th>Requirement</th><th>ISO 17637</th><th>ASME V Article 9</th></tr>
+<tr><td>Illuminance at the surface</td><td>at least 350 lx, 500 lx recommended</td><td>at least 100 fc (1076 lx)</td></tr>
+<tr><td>Direct viewing</td><td>eye within 600 mm, angle not less than 30° to the surface</td><td>eye within 24 in (600 mm), angle not less than 30°</td></tr></table>
+<p><b>Glare</b> (reflected light from shiny surfaces) hides indications. Use diffuse light or change the angle. <b>Oblique (grazing) light</b> throws shadows that make surface profile, ripples and small undercut much easier to see.</p>
+<p>Light meters must be calibrated, and the procedure should say when the light is measured.</p>`,
+k:["Illuminance (lx) falls on the surface; luminance (cd/m²) reaches the eye.","E = I cos θ / d².","ISO 17637: 350 lx minimum (500 lx recommended); ASME: 100 fc."],
+c:["A lamp gives 800 lx at 0.5 m. At 1 m, illuminance is about:","200 lx","400 lx","100 lx","Doubling distance quarters illuminance."]},
+{t:"Optical aids and remote visual testing", m:9, b:`
+<p>A simple magnifier's magnification (for a 250 mm reference viewing distance) is:</p>
+<div class="eq">M = 250 / f &nbsp;&nbsp; (f = focal length in mm)</div>
+<p>A 50 mm lens gives ×5; a 100 mm lens ×2.5. Higher magnification reduces the <b>field of view</b> and the <b>depth of field</b>, so it is used to examine indications, not to scan. ISO 3058 helps select low-power magnifiers.</p>
+<p><b>Remote visual testing</b> uses:</p>
+<ul>
+<li><b>Rigid borescopes:</b> lens trains; sharp images, straight access only.</li>
+<li><b>Fiberscopes:</b> flexible, image carried by coherent fibre bundles; broken fibres show as black dots.</li>
+<li><b>Videoscopes:</b> a camera chip at the tip; best image quality, digital recording and measurement.</li>
+</ul>
+<p>Measurement with videoscopes uses comparison (known reference in view), shadow, stereo or 3D phase techniques. Each has a stated accuracy that falls with distance and viewing angle.</p>
+<p>ASME V Article 9 allows remote visual examination in place of direct VT if it gives a resolution at least equal to direct viewing. The procedure is demonstrated by resolving a fine line of 1/32 in (0.8 mm) or less on an 18% neutral grey card, or another accepted test, at the least favourable location.</p>`,
+k:["M = 250/f.","More magnification: smaller field of view and depth of field.","ASME remote VT: resolve a 1/32 in line on an 18% grey card."],
+c:["A magnifier with a 62.5 mm focal length gives a magnification of about:","×4","×2.5","×6","250 / 62.5 = 4."]},
+{t:"Weld imperfections and acceptance", m:9, b:`
+<p><b>ISO 6520-1</b> classifies and numbers imperfections (for example 100 cracks, 2017 surface pore, 5011 continuous undercut). <b>ISO 5817</b> gives limits for quality levels B (strictest), C and D. Some examples for butt welds:</p>
+<table class="tbl"><tr><th>Imperfection</th><th>Level D</th><th>Level C</th><th>Level B</th></tr>
+<tr><td>Surface crack</td><td>not permitted</td><td>not permitted</td><td>not permitted</td></tr>
+<tr><td>Continuous undercut (h)</td><td>≤ 0.2t, max 1 mm</td><td>≤ 0.1t, max 0.5 mm</td><td>≤ 0.05t, max 0.5 mm</td></tr>
+<tr><td>Excess weld metal (h, width b)</td><td>≤ 1 mm + 0.25b, max 10 mm</td><td>≤ 1 mm + 0.15b, max 7 mm</td><td>≤ 1 mm + 0.1b, max 5 mm</td></tr>
+<tr><td>Surface pore (d, thickness s)</td><td>≤ 0.3s, max 3 mm</td><td>≤ 0.2s, max 2 mm</td><td>not permitted</td></tr></table>
+<p>Always use the current edition, which has the full table and the conditions for each limit.</p>
+<p><b>ASME route:</b> ASME V Article 9 tells you how to examine. The <b>acceptance criteria come from the referencing code</b>, for example ASME VIII Division 1 (undercut, reinforcement), ASME B31.3 (Table 341.3.2), or AWS D1.1 (the visual inspection acceptance table, Table 8.1 in recent editions). A Level 3 must know which document governs and write it into the procedure.</p>`,
+k:["ISO 6520-1 classifies; ISO 5817 sets limits for levels B, C, D.","Surface cracks are not permitted at any level.","ASME V Art. 9 gives method; acceptance comes from the referencing code."],
+c:["Under ISO 5817, the maximum continuous undercut at level C for an 8 mm plate is:","0.5 mm (0.1t = 0.8 mm, capped at 0.5 mm)","0.8 mm","1.6 mm","Level C: h ≤ 0.1t, max 0.5 mm."]}
+]);
+C("l3vt", [
+["Fovea","Central part of the retina with cones: sharp colour vision in good light."],
+["Photopic vision","Daylight vision by the cones, most sensitive near 555 nm."],
+["Scotopic vision","Low-light vision by the rods, without colour."],
+["Visual acuity","A normal eye resolves about 1 minute of arc."],
+["Presbyopia","Age-related loss of near focusing."],
+["ISO 9712 near vision","Jaeger 1 or N4.5 at not less than 30 cm, every 12 months."],
+["Illuminance","Light falling on a surface, in lux or foot-candles."],
+["Luminance","Light leaving a surface towards the eye, in cd/m²."],
+["Inverse square and cosine law","E = I cos θ / d²."],
+["ISO 17637 lighting","At least 350 lx, 500 lx recommended."],
+["ASME V Art. 9 lighting","At least 100 fc (1076 lx)."],
+["Direct VT access","Eye within 600 mm (24 in), at least 30° to the surface."],
+["Magnifier power","M = 250 / f (mm)."],
+["Fiberscope","Flexible scope using coherent fibre bundles; broken fibres show as black dots."],
+["Videoscope","Flexible scope with a camera at the tip; supports measurement and recording."],
+["ASME remote VT check","Resolve a 1/32 in line on an 18% neutral grey card."],
+["ISO 6520-1","Classification of geometric imperfections in welds."],
+["ISO 5817","Quality levels B, C and D for imperfections in steel welds."],
+["ISO 13018","General principles of visual testing."]
+]);
+L3Q("l3vt", {
+d:[
+["m","Sharp colour vision in good light is provided by:","Cones in the fovea","Rods at the edge of the retina","The optic nerve","The iris","Rods give dim-light vision without colour."],
+["m","The human eye in daylight is most sensitive to light of about:","555 nm","400 nm","650 nm","800 nm","Photopic sensitivity peaks in the yellow-green."],
+["m","A normal eye can resolve detail of about:","1 minute of arc","1 degree","10 seconds of arc","10 minutes of arc","This sets the need for magnification."],
+["m","Illuminance is measured in:","Lux or foot-candles","Candela per square metre","Watts","Dioptres","Luminance is cd/m²."],
+["m","Which lighting best reveals surface profile such as weld ripples and shallow undercut?","Oblique (grazing) light","Light from directly behind the inspector","Diffuse light from all directions","Ultraviolet light","Grazing light creates shadows on surface relief."],
+["m","Increasing the magnification of a lens:","Reduces field of view and depth of field","Increases field of view","Increases depth of field","Has no effect on field of view","That is why high power is used to examine, not to scan."],
+["m","Black dots in a fiberscope image are usually caused by:","Broken fibres in the image bundle","Low light","A dirty eyepiece only","Camera noise","Each fibre carries one picture element."],
+["m","Which remote VT instrument usually gives the best image and allows measurement?","Videoscope","Rigid borescope with no camera","Mirror on a stick","Fiberscope","The tip camera gives digital images and measurement."],
+["h","A lamp gives 1200 lx on a surface at 0.6 m. Moved to 1.2 m, the illuminance is about:","300 lx","600 lx","150 lx","1200 lx","Inverse square law: (0.6/1.2)² = 1/4."],
+["h","Light falls on a surface at 60° from the normal. Compared with normal incidence at the same distance, illuminance is:","Halved (cos 60° = 0.5)","Unchanged","Doubled","Reduced to a quarter","E ∝ cos θ."],
+["h","A magnifier gives ×5 using M = 250/f. Its focal length is:","50 mm","25 mm","125 mm","1250 mm","f = 250/5."],
+["h","100 fc is approximately:","1076 lx","100 lx","10 lx","10 000 lx","1 fc ≈ 10.76 lx."],
+["h","Why must near vision be retested every year?","The near point moves with age and eyesight changes","Certificates expire yearly","Colour vision improves with age","It is only for Level 1","Presbyopia and other changes can be gradual."],
+["h","A shiny ground weld shows bright reflections that hide detail. The best action is:","Use diffuse light or change the viewing and lighting angle to remove glare","Increase lamp power","Use a higher magnifier","Reduce exposure time","Glare is controlled by angle and diffusion."]
+],
+iso:[
+["m","Which standard covers visual testing of fusion-welded joints?","ISO 17637","ISO 13018","ISO 5817","ISO 6520-1","ISO 13018 is general principles of VT."],
+["m","Which standard classifies geometric imperfections in welds?","ISO 6520-1","ISO 5817","ISO 17637","ISO 23277","ISO 5817 sets the limits."],
+["m","Under ISO 17637, illuminance at the surface should be at least:","350 lx (500 lx recommended)","100 lx","1000 lx","20 lx","20 lx is the fluorescent ambient limit in ISO 3059."],
+["m","Under ISO 17637, direct visual testing needs the eye within:","600 mm of the surface, at not less than 30°","1 m, at any angle","300 mm, at 90° only","2 m","Access conditions are part of the standard."],
+["m","Under ISO 5817, which quality level is the strictest?","B","C","D","They are equal","B is stringent; D is moderate."],
+["h","Under ISO 5817 level B, continuous undercut on a 6 mm butt weld must not exceed:","0.3 mm (0.05t)","0.5 mm","0.6 mm","1 mm","0.05 × 6 = 0.3 mm, below the 0.5 mm cap."],
+["h","Under ISO 5817 level C, excess weld metal on a butt weld 10 mm wide must not exceed:","2.5 mm (1 + 0.15 × 10)","1.5 mm","3.5 mm","7 mm","h ≤ 1 mm + 0.15b, max 7 mm."],
+["h","Under ISO 5817, a single surface pore on a butt weld is:","Not permitted at level B","Permitted at all levels","Not permitted at level D only","Assessed only by RT","Level B does not permit surface pores."]
+],
+asme:[
+["m","Which ASME Section V article covers visual examination?","Article 9","Article 6","Article 7","Article 2","Article 9 is VT."],
+["m","Under ASME V Article 9, direct visual examination requires the eye within:","24 in (600 mm) of the surface, at not less than 30°","48 in, at any angle","6 in, at 90° only","10 ft","Access is defined in the article."],
+["m","Under ASME V Article 9, the minimum illumination at the surface is:","100 fc (1076 lx)","50 fc","15 fc","20 lx","100 fc is required for the examination surface."],
+["m","Where do the acceptance criteria for an ASME VT examination come from?","The referencing code section, such as ASME VIII or B31.3","ASME V Article 9 itself","The light meter calibration","The welder's qualification","Article 9 says how to examine, not what to accept."],
+["m","ASME B31.3 weld acceptance criteria, including visual, are in:","Table 341.3.2","Table T-921","Appendix 6","UW-51","Table 341.3.2 lists acceptance by examination method."],
+["h","Under ASME V Article 9, a remote visual procedure is demonstrated by resolving:","A fine line of 1/32 in (0.8 mm) or less on an 18% neutral grey card","A 1 mm hole in a step wedge","A 2-2T IQI","A 3 mm side-drilled hole","Resolution must be at least equal to direct viewing."],
+["m","Under ASME V Article 9, the written procedure requirements, with essential and nonessential variables, are listed in:","Table T-921","Table T-421","Table T-621","Table 341.3.2","T-421 is UT; T-621 is PT; 341.3.2 is B31.3 acceptance."],
+["h","AWS D1.1 visual acceptance criteria are found in:","The visual inspection acceptance criteria table (Table 8.1 in recent editions)","ASME V Article 9","ISO 5817","API 1104 only","D1.1 has its own visual acceptance table."]
+]});
+
+/* =====================================================================
    PART F PROCEDURE DRAFTING EXERCISES (PT and UT), built into the
    #practical-pt and #practical-ut sections. MODEL holds reference answers.
    ===================================================================== */
@@ -2979,8 +3104,8 @@ function cardCounts(mod){ let due=0,nw=0,known=0; modCards(mod).forEach(id=>{ co
 
 /* ---------- exam profiles ---------- */
 const BIG=["vt","pt","mt","ut","rt","et"];
-const L3MOD=["l3ut","l3rt","l3mt","l3pt"];
-const ASNT_METHOD={l3ut:{nq:45,sec:107,real:"about 4 hours"},l3rt:{nq:45,sec:107,real:"about 4 hours"},l3mt:{nq:45,sec:80,real:"about 2 hours"},l3pt:{nq:45,sec:80,real:"about 2 hours"}};
+const L3MOD=["l3ut","l3rt","l3mt","l3pt","l3vt"];
+const ASNT_METHOD={l3ut:{nq:45,sec:107,real:"about 4 hours"},l3rt:{nq:45,sec:107,real:"about 4 hours"},l3mt:{nq:45,sec:80,real:"about 2 hours"},l3pt:{nq:45,sec:80,real:"about 2 hours"},l3vt:{nq:45,sec:80,real:"about 2 hours"}};
 function profiles(mod){
   const L=[];
   if(BIG.includes(mod)){
@@ -3086,7 +3211,7 @@ const COVER={
  proc:'<path d="M40 10h52l18 18v54H40z" class="f"/><path d="M92 10v18h18"/><path d="M52 40h44M52 50h44M52 60h30M52 70h24"/><path d="M118 46l10 10-26 26H92V72z"/>',
  cert:'<rect x="30" y="12" width="70" height="66" rx="3" class="f"/><path d="M42 28h46M42 38h46M42 48h28"/><circle cx="102" cy="56" r="14"/><path d="M95 68l-3 14 10-5 10 5-3-14"/><path d="M97 56l4 4 7-8"/>'
 };
-COVER.l3ut=COVER.ut; COVER.l3rt=COVER.rt; COVER.l3mt=COVER.mt; COVER.l3pt=COVER.pt;
+COVER.l3ut=COVER.ut; COVER.l3rt=COVER.rt; COVER.l3mt=COVER.mt; COVER.l3pt=COVER.pt; COVER.l3vt=COVER.vt;
 function cover(m){ return `<div class="cover" style="--mc:${m.color}"><svg viewBox="0 0 150 90" aria-hidden="true">${COVER[m.id]||""}</svg><span class="ccode">${esc(m.code)}</span></div>`; }
 
 /* ---------- sidebar ---------- */
@@ -3212,7 +3337,7 @@ function roadmap(){
       ${step("cert","B","Certification schemes","ASNT personnel qualification section")}
       <a class="rstep" href="#/courses"><span class="rk">C</span><span class="rt"><b>Level 2 knowledge of other methods</b><span class="small muted">Four methods incl. UT or RT · ${pcPct}% of lessons</span></span><span class="rb">${bar(pcPct)}</span></a></div>
     <div class="card rcol"><h3>${icon("form")} Main method exam</h3><p class="small muted">One for each method you want at Level 3.</p>
-      <a class="rstep" href="#/m/l3ut"><span class="rk">D·E</span><span class="rt"><b>Level 3 method knowledge and application</b><span class="small muted">UT · RT · MT · PT</span></span><span class="rb">${bar(Math.round(L3MOD.reduce((a,id)=>a+lessonPct(id),0)/L3MOD.length))}</span></a>
+      <a class="rstep" href="#/m/l3ut"><span class="rk">D·E</span><span class="rt"><b>Level 3 method knowledge and application</b><span class="small muted">UT · RT · MT · PT · VT</span></span><span class="rb">${bar(Math.round(L3MOD.reduce((a,id)=>a+lessonPct(id),0)/L3MOD.length))}</span></a>
       ${step("proc","F","Procedure writing","Drafting and critical review, with PT and UT exercises")}
       <div class="row" style="margin-top:8px;gap:6px">${L3MOD.map(id=>`<a class="chip" href="#/m/${id}" style="text-decoration:none">${esc(MOD[id].code)}</a>`).join("")}</div></div>
   </div></section>`;
@@ -3224,7 +3349,7 @@ function modCard(x){ const lp=lessonPct(x.id), n=(LESSONS[x.id]||[]).length;
 function courses(){
   navCurrent("courses");
   const groups=[...new Set(MODULES.map(m=>m.group))];
-  V().innerHTML=`<header class="ph"><h1>All modules</h1><p class="lead">Everything for NDT Level 3 under ASNT, PCN and ISO 9712, in exam order: the Basic exam (Parts A, B and C), the Level 3 main method exams for UT, RT, MT and PT (Parts D and E), and procedure writing (Part F). Each module has lessons, flashcards, practice and trial tests.</p></header>
+  V().innerHTML=`<header class="ph"><h1>All modules</h1><p class="lead">Everything for NDT Level 3 under ASNT, PCN and ISO 9712, in exam order: the Basic exam (Parts A, B and C), the Level 3 main method exams for UT, RT, MT, PT and VT (Parts D and E), and procedure writing (Part F). Each module has lessons, flashcards, practice and trial tests.</p></header>
   ${groups.map(g=>`<section class="grp"><h2>${esc(g)}</h2><div class="mgrid wide">${MODULES.filter(m=>m.group===g).map(m=>`<a class="mcard" href="#/m/${m.id}" style="--mc:${m.color}">${cover(m)}<div class="mb"><h3>${esc(m.name)}</h3><p class="muted small desc">${esc(m.desc)}</p><div class="mfoot">${bar(lessonPct(m.id),m.color)}<span class="small">${lessonPct(m.id)}%</span></div><div class="mlv">${meter(m.id)}<span class="small muted">${MASTERY[mastery(m.id)]}</span></div></div></a>`).join("")}</div></section>`).join("")}`;
 }
 
