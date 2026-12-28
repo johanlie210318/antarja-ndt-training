@@ -639,6 +639,7 @@ const MODULES = [
  {id:"l3mt", code:"MT3", name:"Level 3 magnetic particle testing", group:"Main method · Parts D and E", color:"#2D7D2F", desc:"Parts D and E and the ASNT MT method exam: hysteresis, field design for current flow, yokes, prods and coils, media and viewing, demagnetisation and acceptance."},
  {id:"l3pt", code:"PT3", name:"Level 3 penetrant testing", group:"Main method · Parts D and E", color:"#0D8A5A", desc:"Parts D and E and the ASNT PT method exam: capillarity, ISO and ASTM system classification, process limits and qualification, system checks and acceptance."},
  {id:"l3vt", code:"VT3", name:"Level 3 visual testing", group:"Main method · Parts D and E", color:"#0E7A5A", desc:"Parts D and E and the ASNT VT method exam: vision and perception, lighting and photometry, magnifiers and remote VT, weld imperfections, ISO 17637 and ISO 5817, ASME V Article 9 and the referencing codes."},
+ {id:"l3et", code:"ET3", name:"Level 3 eddy current testing", group:"Main method · Parts D and E", color:"#3F7D3A", desc:"Parts D and E and the ASNT ET method exam: skin effect and phase lag, the impedance plane, probes and fill factor, conductivity, coatings and tube inspection, ISO 15549 and ASME V Article 8."},
  {id:"proc", code:"F", name:"Procedure writing", group:"Main method · Part F", color:"#0B4F2A", desc:"Part F: how to draft and review an NDT procedure, ASME essential variables, clear wording, common errors, and full PT and UT procedure exercises with model answers."}
 ];
 const LESSONS = {}, CARDS = {}, NEWQ = {};
@@ -1409,6 +1410,120 @@ asme:[
 ]});
 
 /* =====================================================================
+   LEVEL 3 EDDY CURRENT TESTING
+   ===================================================================== */
+L("l3et", [
+{t:"Level 3 ET: what the exams cover", m:6, b:`
+<p>Eddy current testing at Level 3 is about choosing the <b>right probe, frequency and reference standard</b> for each application, and reading the impedance plane with confidence. The method exams cover:</p>
+<ol>
+<li><b>Electromagnetic theory:</b> induction, coil impedance, skin effect, phase lag, conductivity and permeability.</li>
+<li><b>Probes and instruments:</b> absolute and differential coils, bridge and reflection (driver-pickup) circuits, encircling, internal (bobbin) and surface probes, arrays, filters and multi-frequency mixing.</li>
+<li><b>Applications:</b> crack detection, tube inspection, conductivity sorting and heat-treatment checks, coating thickness.</li>
+<li><b>Codes:</b> ISO 15549, ISO 15548, ISO 17643 and the product standards for ISO 9712 and PCN; ASME V Article 8 and ASTM practices for ASNT.</li>
+</ol>
+<p>Expect calculations of standard depth of penetration, phase lag, fill factor and %IACS.</p>`,
+k:["Level 3 chooses probe, frequency and reference standard.","Theory: skin effect, phase lag, conductivity, permeability.","Expect δ, phase lag, fill factor and %IACS calculations."],
+c:["Which quantity mainly decides how deep eddy currents reach in a given material?","Test frequency","Probe cable length","Screen brightness","Higher frequency gives shallower penetration."]},
+{t:"Skin effect and phase lag", m:9, b:`
+<p>Eddy current density falls exponentially with depth. The <b>standard depth of penetration</b> δ is where it has dropped to 1/e (about 37%) of the surface value:</p>
+<div class="eq">δ = 1 / √(π f μ σ) &nbsp;&nbsp; or &nbsp;&nbsp; δ (mm) ≈ 50 √(ρ / (μ<sub>r</sub> f))</div>
+<p>(ρ in µΩ·cm, f in Hz.) Copper (ρ ≈ 1.72 µΩ·cm) at 1 kHz has δ ≈ 2.1 mm. Penetration falls when frequency, conductivity or permeability rise. Quadrupling the frequency halves δ.</p>
+<table class="tbl"><tr><th>Depth</th><th>Current density</th><th>Phase lag</th></tr>
+<tr><td>1δ</td><td>37%</td><td>1 radian (about 57°)</td></tr>
+<tr><td>2δ</td><td>14%</td><td>2 radians (about 115°)</td></tr>
+<tr><td>3δ</td><td>5%</td><td>3 radians (about 172°)</td></tr></table>
+<p>The <b>effective depth of penetration</b> is usually taken as about 3δ. Because the phase lag grows with depth, the <b>phase angle</b> of a flaw signal tells you how deep the flaw is: this is the basis of depth estimation in tube testing.</p>
+<p>In <b>ferromagnetic</b> materials μ<sub>r</sub> is large, so δ is tiny and permeability variations swamp flaw signals. Options are <b>magnetic saturation</b> (a strong DC field makes μ<sub>r</sub> close to 1), or other techniques such as remote field testing, near-field testing or magnetic flux leakage.</p>`,
+k:["δ ≈ 50√(ρ/μr f) mm: current is 37% at 1δ.","Phase lag = 1 radian per δ.","Ferromagnetic: saturate, or use RFT, NFT or MFL."],
+c:["At a depth of 2δ, eddy current density is about:","14% of the surface value","37%","50%","e⁻² ≈ 0.135."]},
+{t:"Coil impedance and the impedance plane", m:9, b:`
+<p>A test coil has resistance R and inductive reactance X<sub>L</sub> = 2πfL. Eddy currents in the part change both. The <b>impedance plane</b> shows X<sub>L</sub> against R, and each variable moves the signal in its own direction:</p>
+<ul>
+<li><b>Lift-off</b> (probe-to-surface distance) gives a large, characteristic signal. Set the phase so lift-off is horizontal, and flaws appear at an angle to it.</li>
+<li><b>Conductivity</b> changes move the point along the conductivity curve. A higher conductivity lowers X<sub>L</sub>.</li>
+<li><b>Permeability</b>: ferromagnetic material raises X<sub>L</sub> strongly.</li>
+<li><b>Flaws</b> reduce the eddy current path and appear as a loop whose amplitude relates to size and whose phase relates to depth.</li>
+</ul>
+<p><b>Characteristic (limit) frequency</b> and the <b>f/f<sub>g</sub> ratio</b> describe where the operating point sits on the curve. Choosing the frequency so the operating point gives good separation between lift-off and flaw signals is a key Level 3 skill.</p>
+<p><b>Fill factor</b> for an encircling coil is η = (d/D)², where d is the part diameter and D the coil's inner diameter. For an internal (bobbin) probe it is (probe diameter / tube inner diameter)². Low fill factor reduces sensitivity.</p>
+<p><b>Multi-frequency mixing</b> combines channels to suppress unwanted signals, such as tube support plates or deposits, while keeping flaw signals.</p>`,
+k:["Lift-off set horizontal; flaws at an angle.","Fill factor η = (d/D)².","Mixing removes support-plate and other unwanted signals."],
+c:["A 18 mm bar in an encircling coil of 20 mm inner diameter has a fill factor of:","0.81","0.90","0.95","(18/20)² = 0.81."]},
+{t:"Conductivity, coatings and tube inspection", m:8, b:`
+<p><b>Conductivity</b> is expressed in MS/m or in <b>%IACS</b> (International Annealed Copper Standard): 100% IACS = 58 MS/m, so 1% IACS ≈ 0.58 MS/m. Conductivity checks sort alloys and verify heat treatment in aluminium (ASTM E1004). Use a frequency where penetration is shallow compared with the thickness, and control temperature, because conductivity changes with temperature.</p>
+<p><b>Coating thickness:</b> a non-conductive coating on a non-magnetic metal acts as lift-off, so it can be measured with the amplitude-sensitive eddy current method (ISO 2360, ASTM E376). Magnetic methods are used for non-magnetic coatings on steel.</p>
+<p><b>Tube inspection</b> (heat exchangers, condensers):</p>
+<ul>
+<li><b>Bobbin probes</b> run through the tube; differential mode finds small, abrupt flaws such as pits, and absolute mode finds gradual wall loss.</li>
+<li>A <b>reference standard</b> of the same tube material and size carries a through-wall hole and flat-bottomed holes or grooves of known depth. A phase-angle versus depth curve is drawn from them.</li>
+<li>Under ASME V Article 8, the phase is commonly set so the through-wall hole signal is at about 40° from the horizontal, as the article's appendix describes.</li>
+<li>Rotating probes and array probes characterise flaws found by the bobbin probe.</li>
+</ul>`,
+k:["100% IACS = 58 MS/m.","Coating thickness = lift-off measurement (ISO 2360).","Tube testing: phase-depth curve from a reference standard."],
+c:["A material with conductivity 29 MS/m is about:","50% IACS","29% IACS","100% IACS","29 / 58 = 0.5."]},
+{t:"Codes, procedures and the Level 3 role", m:7, b:`
+<p><b>ISO route:</b> ISO 15549 (general principles), ISO 15548-1/-2/-3 (characterisation and verification of instruments, probes and systems), ISO 12718 (vocabulary), ISO 17643 (ET of welds by complex-plane analysis), ISO 2360 (coating thickness) and product standards such as ISO 10893-2 (eddy current testing of steel tubes).</p>
+<p><b>ASME and ASTM route:</b> ASME V Article 8 covers ET of tubular products, with appendices for non-ferromagnetic heat exchanger tubing (bobbin coil), surface examination of welds and other applications. ASTM practices include E243 (copper tubes), E426 (stainless and nickel alloy tubes), E309 (steel tubes with magnetic saturation), E1004 (conductivity) and E376 (coating thickness).</p>
+<p>The Level 3 procedure must fix: probe type and size, frequencies and mixes, the reference standard and its reflectors, the phase and gain settings, scan speed and sampling, filters, recording and calling criteria, and how often the system is checked against the standard (and what to do if it has drifted).</p>
+<p>Because ET has no universal acceptance criteria, the Level 3 often has to agree reporting and rejection thresholds with the client, for example a percentage of wall loss in tubes.</p>`,
+k:["ISO 15549 general principles; ISO 15548 equipment.","ASME V Article 8 for tubular products.","Level 3 often agrees calling criteria with the client."],
+c:["Which ASTM practice covers electrical conductivity measurement by eddy current?","ASTM E1004","ASTM E709","ASTM E1417","E709 is MT; E1417 is PT."]}
+]);
+C("l3et", [
+["Standard depth of penetration","Depth where eddy current density is 1/e (37%) of the surface value."],
+["δ formula","δ ≈ 50 √(ρ / (μr f)) mm, ρ in µΩ·cm, f in Hz."],
+["Effective depth of penetration","About 3δ, where density is about 5%."],
+["Phase lag","1 radian (≈ 57°) per standard depth."],
+["Lift-off","Signal from change in probe-to-surface distance."],
+["Impedance plane","Plot of inductive reactance against resistance."],
+["Fill factor","η = (d/D)² for encircling or bobbin coils."],
+["Absolute probe","Single coil measuring against a reference; good for gradual changes."],
+["Differential probe","Two coils compared; good for small, abrupt flaws."],
+["Reflection probe","Separate driver and pickup coils."],
+["%IACS","Conductivity relative to annealed copper: 100% IACS = 58 MS/m."],
+["Magnetic saturation","Strong DC field making ferromagnetic material behave as μr ≈ 1."],
+["Multi-frequency mixing","Combining channels to suppress unwanted signals."],
+["ISO 15549","General principles of eddy current testing."],
+["ISO 2360","Coating thickness on non-magnetic metals by amplitude-sensitive eddy current."],
+["ASME V Article 8","Eddy current examination of tubular products."]
+]);
+L3Q("l3et", {
+d:[
+["m","The standard depth of penetration is the depth at which eddy current density falls to:","About 37% of the surface value","About 50%","About 5%","Zero","1/e ≈ 0.37."],
+["m","Increasing the test frequency:","Reduces the depth of penetration","Increases the depth of penetration","Has no effect on penetration","Increases lift-off","δ ∝ 1/√f."],
+["m","Which change increases the depth of penetration?","Lower conductivity","Higher permeability","Higher frequency","Higher conductivity","δ ∝ 1/√(fμσ)."],
+["m","The phase lag of eddy currents at one standard depth is about:","57° (1 radian)","90°","37°","180°","Phase lag is 1 radian per δ."],
+["m","On the impedance plane, lift-off is normally set to:","Run horizontally, so flaw signals appear at an angle","Run vertically","Disappear completely","Match the flaw signal","Setting lift-off horizontal separates it from flaws."],
+["m","Which probe type is best for small, abrupt flaws such as pits in tubes?","Differential","Absolute","Reference-only","Encircling at low fill factor","Differential coils cancel gradual changes."],
+["m","Ferromagnetic tubes are often tested with conventional ET only after:","Magnetic saturation","Demagnetisation","Heating to 200 °C","Coating with copper","Saturation makes μr ≈ 1."],
+["m","100% IACS corresponds to:","58 MS/m","100 MS/m","5.8 MS/m","1 MS/m","Annealed copper standard."],
+["h","Using δ ≈ 50√(ρ/μr f), copper (ρ = 1.72 µΩ·cm) at 1 kHz has δ of about:","2.1 mm","0.2 mm","6.6 mm","21 mm","50 × √(1.72/1000) ≈ 2.07 mm."],
+["h","If the test frequency is increased from 10 kHz to 40 kHz, δ:","Halves","Quarters","Doubles","Is unchanged","δ ∝ 1/√f; √4 = 2."],
+["h","Eddy current density at 3δ is about:","5%","14%","37%","1%","e⁻³ ≈ 0.05."],
+["h","An encircling coil of 25 mm inner diameter tests a 20 mm bar. The fill factor is:","0.64","0.80","0.90","0.36","(20/25)² = 0.64."],
+["h","A conductivity reading of 17.4 MS/m equals about:","30% IACS","17% IACS","58% IACS","3% IACS","17.4 / 58 = 0.30."],
+["h","The phase angle of a flaw signal in tube testing is mainly used to estimate:","Flaw depth","Flaw length","Tube material","Probe speed","Phase lag increases with depth."],
+["h","Why are multi-frequency mixes used in heat exchanger testing?","To suppress unwanted signals such as support plates while keeping flaw signals","To increase scan speed only","To remove the need for a reference standard","To measure conductivity","Mixing combines channels to cancel unwanted signals."]
+],
+iso:[
+["m","General principles of eddy current testing are given in:","ISO 15549","ISO 15548-1","ISO 17643","ISO 2360","ISO 15548 covers equipment."],
+["m","Characterisation and verification of eddy current instruments is in:","ISO 15548-1","ISO 15549","ISO 12718","ISO 10893-2","Parts 2 and 3 cover probes and systems."],
+["m","ET of welds by complex-plane analysis is covered by:","ISO 17643","ISO 17640","ISO 17638","ISO 17637","ISO 17640 is UT, 17638 MT, 17637 VT."],
+["m","Coating thickness on non-magnetic metals by the eddy current method is covered by:","ISO 2360","ISO 2178","ISO 3452-1","ISO 9934-1","ISO 2178 is the magnetic method on steel."],
+["h","Eddy current testing of welded and seamless steel tubes for imperfections is covered by:","ISO 10893-2","ISO 10893-10","ISO 15549","ISO 17635","ISO 10893-10 is UT of tubes."],
+["h","Vocabulary for eddy current testing is in:","ISO 12718","ISO 5577","ISO 12706","ISO 5576","5577 is UT, 12706 PT, 5576 RT."]
+],
+asme:[
+["m","Which ASME Section V article covers eddy current examination?","Article 8","Article 7","Article 9","Article 4","Article 8 covers tubular products."],
+["m","ASTM E1004 covers:","Electrical conductivity measurement by eddy current","Coating thickness","Copper tube testing","MT bath checks","E376 covers coating thickness."],
+["m","ASTM E309 covers ET of:","Steel tubular products using magnetic saturation","Copper tubes","Aluminium sheet","Weld surfaces only","Saturation removes permeability effects."],
+["m","ASTM E243 covers ET of:","Copper and copper-alloy tubes","Stainless steel tubes","Nickel alloy bars","Steel plate","E426 is stainless and nickel alloys."],
+["h","In bobbin coil testing to ASME V Article 8, the phase is commonly set so the through-wall hole signal on the reference standard is at about:","40° from the horizontal","90°","0°","180°","This sets the phase-depth curve."],
+["h","Under ASME V Article 8, why must the reference standard be the same tube material, size and condition as the tubes tested?","Conductivity, permeability and dimensions change the signals","It is only for record keeping","It reduces scan time","It is not required","Calibration only transfers between matching tubes."],
+["h","An ET system check against the reference standard shows signals have changed beyond the procedure limit. The Level 3 procedure should require:","Recalibration and re-examination of tubes tested since the last valid check","Continuing, then noting it in the report","Increasing gain only","Discarding the reference standard","Like other methods, a failed check voids results back to the last good check."]
+]});
+
+/* =====================================================================
    PART F PROCEDURE DRAFTING EXERCISES (PT and UT), built into the
    #practical-pt and #practical-ut sections. MODEL holds reference answers.
    ===================================================================== */
@@ -1540,8 +1655,8 @@ function cardState(id){ const c=S.cards[id]; if(!c) return "new"; return c.due<=
 function cardCounts(mod){ let due=0,nw=0,known=0; modCards(mod).forEach(id=>{ const st=cardState(id); if(st==="due") due++; else if(st==="new") nw++; if(S.cards[id]&&S.cards[id].b>=4) known++; }); return {due,nw,known,total:modCards(mod).length}; }
 
 /* ---------- exam profiles ---------- */
-const L3MOD=["l3ut","l3rt","l3mt","l3pt","l3vt"];
-const ASNT_METHOD={l3ut:{nq:45,sec:107,real:"about 4 hours"},l3rt:{nq:45,sec:107,real:"about 4 hours"},l3mt:{nq:45,sec:80,real:"about 2 hours"},l3pt:{nq:45,sec:80,real:"about 2 hours"},l3vt:{nq:45,sec:80,real:"about 2 hours"}};
+const L3MOD=["l3ut","l3rt","l3mt","l3pt","l3vt","l3et"];
+const ASNT_METHOD={l3ut:{nq:45,sec:107,real:"about 4 hours"},l3rt:{nq:45,sec:107,real:"about 4 hours"},l3mt:{nq:45,sec:80,real:"about 2 hours"},l3pt:{nq:45,sec:80,real:"about 2 hours"},l3vt:{nq:45,sec:80,real:"about 2 hours"},l3et:{nq:45,sec:107,real:"about 4 hours"}};
 function profiles(mod){
   const L=[];
   if(L3MOD.includes(mod)){
@@ -1626,10 +1741,11 @@ const COVER={
  mt:'<path d="M34 64V34a22 22 0 0 1 44 0v30"/><path d="M26 64h16M70 64h16"/><path d="M14 72h122" class="f2"/><path d="M42 72c4-12 24-12 28 0M36 72c6-20 34-20 40 0"/><path d="M98 72l4-8 4 4 5-9 4 6"/><path d="M104 52c4-6 14-6 18 0"/>',
  ut:'<path d="M12 70h126"/><path d="M18 70V18M18 70l4-46 4 46"/><path d="M60 70l3-16 3 16"/><path d="M108 70l3-36 3 36"/><rect x="40" y="14" width="22" height="12" rx="2" class="f"/><path d="M51 26v6"/><path d="M70 22h34" stroke-dasharray="3 4"/>',
  rt:'<path d="M75 8l-10 14h20z" class="f"/><path d="M68 22L34 54M75 22v32M82 22l34 32"/><rect x="22" y="54" width="106" height="24" rx="2" class="f"/><path d="M22 66h106" stroke-dasharray="2 3"/><circle cx="58" cy="66" r="3" class="d"/><circle cx="70" cy="64" r="2" class="d"/><path d="M92 63l12 2"/>',
+ et:'<path d="M16 66h118" class="f2"/><ellipse cx="75" cy="66" rx="40" ry="7"/><ellipse cx="75" cy="66" rx="24" ry="4"/><path d="M61 18h28v20H61z" class="f"/><path d="M61 24h28M61 30h28M61 36h28"/><path d="M75 38v16"/>',
  proc:'<path d="M40 10h52l18 18v54H40z" class="f"/><path d="M92 10v18h18"/><path d="M52 40h44M52 50h44M52 60h30M52 70h24"/><path d="M118 46l10 10-26 26H92V72z"/>',
  cert:'<rect x="30" y="12" width="70" height="66" rx="3" class="f"/><path d="M42 28h46M42 38h46M42 48h28"/><circle cx="102" cy="56" r="14"/><path d="M95 68l-3 14 10-5 10 5-3-14"/><path d="M97 56l4 4 7-8"/>'
 };
-COVER.l3ut=COVER.ut; COVER.l3rt=COVER.rt; COVER.l3mt=COVER.mt; COVER.l3pt=COVER.pt; COVER.l3vt=COVER.vt; COVER.l3cert=COVER.cert;
+COVER.l3ut=COVER.ut; COVER.l3rt=COVER.rt; COVER.l3mt=COVER.mt; COVER.l3pt=COVER.pt; COVER.l3vt=COVER.vt; COVER.l3et=COVER.et; COVER.l3cert=COVER.cert; COVER.l3et=COVER.et;
 function cover(m){ return `<div class="cover" style="--mc:${m.color}"><svg viewBox="0 0 150 90" aria-hidden="true">${COVER[m.id]||""}</svg><span class="ccode">${esc(m.code)}</span></div>`; }
 
 /* ---------- sidebar ---------- */
@@ -1763,7 +1879,7 @@ function modCard(x){ const lp=lessonPct(x.id), n=(LESSONS[x.id]||[]).length;
 function courses(){
   navCurrent("courses");
   const groups=[...new Set(MODULES.map(m=>m.group))];
-  V().innerHTML=`<header class="ph"><h1>All modules</h1><p class="lead">Level 3 preparation under ASNT, PCN and ISO 9712: the main method exams for UT, RT, MT, PT and VT (Parts D and E), procedure writing (Part F), and a guide to the Level 3 schemes. Each module has lessons, flashcards, practice and trial tests.</p></header>
+  V().innerHTML=`<header class="ph"><h1>All modules</h1><p class="lead">Everything for NDT Level 3 under ASNT, PCN and ISO 9712, in exam order: the Basic exam (Parts A, B and C), the Level 3 main method exams for UT, RT, MT, PT and VT (Parts D and E), and procedure writing (Part F). Each module has lessons, flashcards, practice and trial tests.</p></header>
   ${groups.map(g=>`<section class="grp"><h2>${esc(g)}</h2><div class="mgrid wide">${MODULES.filter(m=>m.group===g).map(m=>`<a class="mcard" href="#/m/${m.id}" style="--mc:${m.color}">${cover(m)}<div class="mb"><h3>${esc(m.name)}</h3><p class="muted small desc">${esc(m.desc)}</p><div class="mfoot">${bar(lessonPct(m.id),m.color)}<span class="small">${lessonPct(m.id)}%</span></div><div class="mlv">${meter(m.id)}<span class="small muted">${MASTERY[mastery(m.id)]}</span></div></div></a>`).join("")}</div></section>`).join("")}`;
 }
 
